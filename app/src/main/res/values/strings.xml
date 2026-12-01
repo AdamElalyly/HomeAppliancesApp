@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Home Appliances Control</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="btn_connect">Connect HC-05</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="btn_refresh">Sync Status</string>
+    <string name="section_appliances">Appliance Controls</string>
+    <string name="lamp_label">220V Lamp</string>
+    <string name="plug_label">Power Plug</string>
+    <string name="section_temperature">Room Temperature</string>
+    <string name="temp_placeholder">--.- °C</string>
+    <string name="limit_hint">Limit (°C)</string>
+    <string name="btn_set_limit">Set Limit</string>
+    <string name="alarm_banner_text">HIGH TEMPERATURE ALERT! Room temperature exceeded the limit.</string>
+    <string name="section_door">Door Monitor &amp; Log</string>
+    <string name="door_unknown">Door: UNKNOWN</string>
+    <string name="door_open">Door: OPEN</string>
+    <string name="door_closed">Door: CLOSED</string>
+    <string name="btn_clear_log">Clear Log</string>
+    <string name="door_log_empty">No door events recorded yet.</string>
+</resources>
