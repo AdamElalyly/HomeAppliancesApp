@@ -10,7 +10,7 @@
     <string name="lamp_label">220V Lamp</string>
     <string name="plug_label">Power Plug</string>
     <string name="auto_lamp_label">Auto-Lamp (PIR Motion)</string>
-    <string name="auto_lamp_subtitle">Turns lamp ON on motion, OFF after 10 s idle</string>
+    <string name="auto_lamp_subtitle">PIR motion: 3 s | Door open: 10 s</string>
     <string name="motion_unknown">PIR Motion: UNKNOWN</string>
     <string name="motion_detected">PIR Motion: DETECTED</string>
     <string name="motion_clear">PIR Motion: Clear</string>

@@ -5,7 +5,7 @@ Android (Kotlin + Material 3) mobile app for the **CSE322: Introduction to Embed
 ## Features
 - **HC-05 Bluetooth Connection**: Lists paired Bluetooth devices, connects via SPP (`00001101-0000-1000-8000-00805F9B34FB`), and immediately sends `STATUS?` to sync all states.
 - **220 V Lamp & Power Plug Switches**: Sends `LAMP:1`/`LAMP:0` and `PLUG:1`/`PLUG:0` and stays synced with board `ACK:` / `STATUS?` responses.
-- **PIR Motion & Smart Auto-Lamp**: Displays live `MOTION:1`/`MOTION:0` status and toggles `AUTOLAMP:1`/`AUTOLAMP:0` to automatically turn the lamp ON when motion is detected and OFF after 10 s of no motion.
+- **PIR Motion & Smart Auto-Lamp**: Displays live `MOTION:1`/`MOTION:0` status and toggles `AUTOLAMP:1`/`AUTOLAMP:0` (PIR motion turns lamp ON for 3 s; opening the door turns lamp ON for 10 s).
 - **Live Room Temperature**: Updates every second from `TEMP:<x.y>` messages.
 - **Temperature Limit & High-Temp Alert**: Sends `LIMIT:<whole number>` (`0`–`150` °C) and displays a red alert banner + alert beep on `ALARM:1` (clears on `ALARM:0`).
 - **Door Status & Timestamped Log**: Shows live `OPEN`/`CLOSED` badge, stamps every `DOOR:OPEN`/`DOOR:CLOSED` change with the phone's clock, saves the history locally across restarts, and includes a Clear Log button.
