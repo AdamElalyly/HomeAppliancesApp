@@ -115,6 +115,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        binding.switchAutoLamp.setOnCheckedChangeListener { _, isChecked ->
+            if (!suppressSwitchCallbacks && btManager.isConnected()) {
+                btManager.sendCommand(if (isChecked) "AUTOLAMP:1" else "AUTOLAMP:0")
+            }
+        }
+
         binding.btnSetLimit.setOnClickListener {
             val text = binding.etTempLimit.text?.toString()?.trim().orEmpty()
             val limit = text.toIntOrNull()
@@ -185,6 +191,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnRefresh.isEnabled = connected
         binding.switchLamp.isEnabled = connected
         binding.switchPlug.isEnabled = connected
+        binding.switchAutoLamp.isEnabled = connected
         binding.btnSetLimit.isEnabled = connected
 
         if (connected) {
@@ -210,6 +217,14 @@ class MainActivity : AppCompatActivity() {
                 suppressSwitchCallbacks = true
                 binding.switchPlug.isChecked = msg.isOn
                 suppressSwitchCallbacks = false
+            }
+            is BoardMessage.AutoLampState -> {
+                suppressSwitchCallbacks = true
+                binding.switchAutoLamp.isChecked = msg.isEnabled
+                suppressSwitchCallbacks = false
+            }
+            is BoardMessage.Motion -> {
+                updateMotionBadge(msg.detected)
             }
             is BoardMessage.LimitAck -> {
                 binding.tvCurrentLimit.text = "Current limit: ${msg.limitC} °C"
@@ -243,6 +258,14 @@ class MainActivity : AppCompatActivity() {
         val textRes = if (isOpen) R.color.status_amber else R.color.status_green
         binding.tvDoorStatus.setBackgroundColor(ContextCompat.getColor(this, bgRes))
         binding.tvDoorStatus.setTextColor(ContextCompat.getColor(this, textRes))
+    }
+
+    private fun updateMotionBadge(detected: Boolean) {
+        binding.tvMotionStatus.text = getString(if (detected) R.string.motion_detected else R.string.motion_clear)
+        val bgRes = if (detected) R.color.door_open_bg else R.color.door_closed_bg
+        val textRes = if (detected) R.color.status_amber else R.color.status_green
+        binding.tvMotionStatus.setBackgroundColor(ContextCompat.getColor(this, bgRes))
+        binding.tvMotionStatus.setTextColor(ContextCompat.getColor(this, textRes))
     }
 
     private fun updateEmptyLogVisibility() {

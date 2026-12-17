@@ -10,6 +10,8 @@ sealed class BoardMessage {
     data class Alarm(val isActive: Boolean) : BoardMessage()
     data class LampState(val isOn: Boolean, val isAck: Boolean) : BoardMessage()
     data class PlugState(val isOn: Boolean, val isAck: Boolean) : BoardMessage()
+    data class Motion(val detected: Boolean) : BoardMessage()
+    data class AutoLampState(val isEnabled: Boolean, val isAck: Boolean) : BoardMessage()
     data class LimitAck(val limitC: Int) : BoardMessage()
     data class Unknown(val raw: String) : BoardMessage()
 }
@@ -36,6 +38,12 @@ object ProtocolParser {
             line == "PLUG:0" -> BoardMessage.PlugState(isOn = false, isAck = false)
             line == "ACK:PLUG:1" -> BoardMessage.PlugState(isOn = true, isAck = true)
             line == "ACK:PLUG:0" -> BoardMessage.PlugState(isOn = false, isAck = true)
+            line == "MOTION:1" -> BoardMessage.Motion(detected = true)
+            line == "MOTION:0" -> BoardMessage.Motion(detected = false)
+            line == "AUTOLAMP:1" -> BoardMessage.AutoLampState(isEnabled = true, isAck = false)
+            line == "AUTOLAMP:0" -> BoardMessage.AutoLampState(isEnabled = false, isAck = false)
+            line == "ACK:AUTOLAMP:1" -> BoardMessage.AutoLampState(isEnabled = true, isAck = true)
+            line == "ACK:AUTOLAMP:0" -> BoardMessage.AutoLampState(isEnabled = false, isAck = true)
             line.startsWith("ACK:LIMIT:") -> {
                 val value = line.removePrefix("ACK:LIMIT:").trim().toIntOrNull()
                 if (value != null) BoardMessage.LimitAck(value) else BoardMessage.Unknown(line)

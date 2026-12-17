@@ -22,4 +22,13 @@ class ProtocolParserTest {
         assertEquals(BoardMessage.PlugState(isOn = false, isAck = true), ProtocolParser.parse("ACK:PLUG:0"))
         assertEquals(BoardMessage.LimitAck(35), ProtocolParser.parse("ACK:LIMIT:35"))
     }
+
+    @Test
+    fun parsesPirMotionAndAutoLamp() {
+        assertEquals(BoardMessage.Motion(true), ProtocolParser.parse("MOTION:1\n"))
+        assertEquals(BoardMessage.Motion(false), ProtocolParser.parse("MOTION:0"))
+        assertEquals(BoardMessage.AutoLampState(isEnabled = true, isAck = true), ProtocolParser.parse("ACK:AUTOLAMP:1"))
+        assertEquals(BoardMessage.AutoLampState(isEnabled = false, isAck = true), ProtocolParser.parse("ACK:AUTOLAMP:0"))
+        assertEquals(BoardMessage.AutoLampState(isEnabled = true, isAck = false), ProtocolParser.parse("AUTOLAMP:1"))
+    }
 }
